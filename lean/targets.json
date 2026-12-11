@@ -24,6 +24,30 @@
           "value": "每个有限无交叉连线图案在上半平面模型中成为子匹配的概率，都等于某个整数除以二的某个非负整数次幂。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty pattern has ratio one in every box. At depth zero the pattern of positive order cannot be joined in an empty cell set, which has no effect on the limit through increasing depths.",
+        "correspondence": {
+          "conclusion": "For each such pattern there is an integer numerator and a nonnegative exponent of two whose quotient is the real probability of the specified submatching.",
+          "correspondence": "Translate the finite boxes horizontally so their cell indices are natural numbers. Finite paths in them define increasing measurable events on one half-plane product space. Every occurrence of the required connections is witnessed in a finite box, so continuity from below identifies the limiting count ratios with the source event probability.",
+          "definitions": "Sections Two point One and Two point Two give the two fair independent plaquette types, the half-plane boundary matching, the fixed-point-free noncrossing involution, and the submatching event on consecutive labels.",
+          "hypotheses": "The model uses independent fair plaquette choices. Every permitted pattern is an involution with no fixed point or interleaving pair of arches. The paper establishes almost-sure finiteness of the interfaces used to define the boundary law.",
+          "reviewer": "site-review-QT-RhldXP7HT_oVNf64O6Yhk1iyw7SzQAsv2YDdicWo",
+          "scope": "The target covers the complete dyadic rationality assertion as explicitly restated on printed page nine. The comparison relies on that fixed restatement for wording and attribution. The 2014 journal article is cited there and is absent from the provided files.",
+          "source_statement": "The pinned 2026 preprint states the entire dyadic claim in Conjecture Two dot Five and Equation Two dot Two on printed page nine, explicitly ascribing this rationality assertion to Dan Romik’s Conjecture One dot Three."
+        },
+        "dependencies": "Only Mathlib is imported in the frozen target. The statement comparison uses the source product law and almost-sure finiteness of boundary interfaces, together with countable continuity from below.",
+        "domains": "The pattern order and box depth are natural numbers. The pattern acts on twice as many consecutive finite labels as its order. The limiting ratio is real, with integer numerator and natural exponent.",
+        "evidence": {
+          "audit_sha256": "3cb486e7dfcf6dc44f26054526432619acc398f9aa04b71e095ff610d7397c33",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7d24979efe0116befd53948e4ef236a63030a001ad478ec0037b4ea164ee1f13"
+        },
+        "nonvacuity": "The order-one matching that exchanges its two labels meets each premise. Its event occurs whenever the two indicated consecutive plaquettes make the pairing through their shared side, with probability at least one fourth.",
+        "preparer": "site-publication-6c2369a8e1235d1eae76c29f248cedc8da1f5557",
+        "reviewer": "site-review-QT-RhldXP7HT_oVNf64O6Yhk1iyw7SzQAsv2YDdicWo",
+        "source_sha256": "996917f6fc5e44f015c3c892cd8576c260cda30a70e81d5911ee491b1b4247e1",
+        "target_digest": "3763461ed0acd0101d181c8e822cc1b0f9fb16b85bb703368fb3e69ab31fb1ef"
+      },
       "source": {
         "authors": [
           "Dan Romik"
@@ -34,7 +58,7 @@
         "revision": "6c2369a8e1235d1eae76c29f248cedc8da1f5557",
         "sha256": "996917f6fc5e44f015c3c892cd8576c260cda30a70e81d5911ee491b1b4247e1"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3763461ed0acd0101d181c8e822cc1b0f9fb16b85bb703368fb3e69ab31fb1ef"
     }
   }
