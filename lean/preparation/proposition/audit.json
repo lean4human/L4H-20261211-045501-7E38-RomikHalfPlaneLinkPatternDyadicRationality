@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At depth zero there are no cells and a unique empty assignment. At positive depth the outer side midpoints belong to one included cell and inner side midpoints are shared.",
+      "clause": "plaquette-model",
+      "conclusion": "Joining the two pairs in each cell gives precisely the source interface graph restricted to the finite set of plaquettes used by that box.",
+      "definitions": "The Boolean branches pair south with east and north with west, or south with west and north with east. A side is represented by its orientation and coordinates, so neighboring plaquettes share the same midpoint node.",
+      "dependencies": "The finite counts use the cell index product and the coordinate encoding of sides. The half-plane marginal is the fair product law from Sections Two point One and Two point Two.",
+      "hypotheses": "The two allowed local pairings are exactly the noncrossing adjacent-side pairings. Each appears with probability one half, independently from the choice at every other plaquette.",
+      "nonvacuity": "Either Boolean value is available at each cell, and the all-false assignment exists for every finite box including the empty box.",
+      "quantifiers": "Each finite depth includes one freely chosen Boolean at every cell, for every pattern order. Restriction of the independent fair half-plane choices gives the uniform law on these assignments.",
+      "scope_and_credit": "The local model follows Sections Two point One and Two point Two and Figure Two of the fixed 2026 preprint. The Boolean and coordinate choices are the Lean representation of the same model.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The shift by the depth leaves the tested midpoints on the bottom row in every box. For the empty pattern the universal path check is vacuous and every configuration is counted.",
+      "clause": "boundary-coordinates-and-paths",
+      "conclusion": "ReflTransGen captures a finite path of symmetric local joins. On the full-probability boundary-matching event a path between two distinct labels is equivalent to their pairing.",
+      "definitions": "A source label is one more than its Lean index. A horizontal midpoint with index n plus the Lean index has source horizontal coordinate one half more than the Lean index after translating the box back.",
+      "dependencies": "The source identification uses its almost-sure boundary matching and the shared midpoints of the plaquette graph. The relation closure accounts for all finite chains of joins.",
+      "hypotheses": "The preprint gives almost-sure finiteness of the half-plane interfaces. Horizontal translation invariance of the independent fair law lets the source label offset be fixed at zero.",
+      "nonvacuity": "At positive order the specified endpoints are distinct under the fixed-point-free requirement, so an empty path cannot by itself satisfy any required pair.",
+      "quantifiers": "The event tests every index of the finite pattern within each box. The canonical probability is obtained as the depth tends to infinity separately for each pattern.",
+      "scope_and_credit": "The midpoint labels and finiteness statement are on printed page seven. The induced matching is on printed page eight of the preprint by Akyazi-Zavadski, Berestycki and Chhita.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The finite label set is empty at order zero and therefore has a unique involution. Its event has probability one, and including it needs no additional conjectural claim.",
+      "clause": "noncrossing-pattern",
+      "conclusion": "The three premises select precisely the link patterns of Definition Two dot One for each positive order, and admit the unique empty pattern at order zero.",
+      "definitions": "The order-preserving identification subtracts one from each source label. A fixed-point-free involution on those labels specifies each matching pair in both directions.",
+      "dependencies": "Definition Two dot One specifies the noncrossing matching convention. The translation from one-based labels to zero-based finite indices preserves strict order.",
+      "hypotheses": "The involution, absence of fixed points, and prohibition on the two interleaving pairs are explicit premises. The strict ordering of all four labels is retained.",
+      "nonvacuity": "At order one, the involution exchanging the two labels has no fixed points and cannot have a quadruple of four strictly ordered labels.",
+      "quantifiers": "Lean quantifies universally over the order and every function on the corresponding finite type, with exactly the three requirements for admitting it as a pattern.",
+      "scope_and_credit": "The definition appears on printed pages seven and eight. The order is arbitrary and the scope includes all finite link patterns, including patterns outside the nested-arch family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "No check is imposed on unprescribed pairs outside the designated labels. The empty pattern imposes no path requirement and has count equal to the full configuration count.",
+      "clause": "submatching-event",
+      "conclusion": "The subtype counts exactly the configurations with all prescribed connections witnessed inside the box. The infinite-volume event agrees almost surely with the source submatching event.",
+      "definitions": "A submatching agrees with the specified involution at every label from one through twice the order. A finite path is exactly a chain of the local joins.",
+      "dependencies": "A finite family of finite paths lies in some box and remains in every larger box after undoing the shift. This gives the increasing union of measurable finite-box realization events.",
+      "hypotheses": "The local joins are symmetric. In the half-plane product model each bottom midpoint belongs to exactly one interface and the boundary interfaces are finite almost surely.",
+      "nonvacuity": "Two consecutive bottom midpoints can be joined by their two adjacent plaquettes through the shared side, giving a realization of the order-one pattern in a box of depth one.",
+      "quantifiers": "For every label of the prescribed pattern, the realization predicate requires a path to its prescribed partner within the same box and configuration.",
+      "scope_and_credit": "Definition Two dot Two on printed page eight supplies the event whose probability is used in the assertion on printed page nine. The finite-box encoding is an equivalent presentation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an empty pattern the count ratio is constantly one and exponent zero suffices. With positive order, including depth zero leaves the same asymptotic limit.",
+      "clause": "dyadic-limit",
+      "conclusion": "Continuity from below identifies the real limit of the finite ratios with the probability of the source event. Uniqueness of the limit yields equivalence in both directions with dyadic membership.",
+      "definitions": "Each finite count ratio is the real fraction of fair assignments that realize the event. The limiting real number is dyadic exactly when it is an integer divided by a nonnegative power of two.",
+      "dependencies": "Under the fair half-plane product law the finite boxes exhaust the half-plane and each finite path is witnessed at a finite depth. The matching interpretation holds on the probability-one event supplied by the source.",
+      "hypotheses": "The numerator is quantified over integers and the exponent over natural numbers. The model and pattern premises restrict the sequence whose limit is taken.",
+      "nonvacuity": "The eventual dyadic property is a substantive statement about the limit. The dyadic form of the finite-box ratios supplies no closure of dyadic numbers under such limits.",
+      "quantifiers": "The existential numerator and exponent follow the universal pattern and its premises. Their values can depend on the pattern, with no shared bound specified.",
+      "scope_and_credit": "Conjecture Two dot Five attributes exactly this assertion to Dan Romik. The separate reported solution in Remark One dot Five is bibliographic context pending the proof manuscript.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7d24979efe0116befd53948e4ef236a63030a001ad478ec0037b4ea164ee1f13",
+  "repository": "lean4human/L4H-20261211-045501-7E38-RomikHalfPlaneLinkPatternDyadicRationality",
+  "reviewer_operation": "site-review-QT-RhldXP7HT_oVNf64O6Yhk1iyw7SzQAsv2YDdicWo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed 2026 preprint explicitly states and attributes the standalone dyadic assertion on printed page nine. The five clauses cover the environment, local law and midpoint representation, the entire pattern domain, the event defined by every prescribed pair, and the positive dyadic conclusion. On the fair half-plane product space the finite-box realization events increase and their union is the prescribed finite connectivity event. The count ratio is its finite-box probability and continuity from below gives the limiting probability. Thus the full quantified assertion of Conjecture Two dot Five has the same mathematical content as the frozen target. The attribution to Romik’s Conjecture One dot Three is the explicit attribution in that restatement.",
+  "source_digest": "996917f6fc5e44f015c3c892cd8576c260cda30a70e81d5911ee491b1b4247e1",
+  "target_id": "proposition"
+}

@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Place the two noncrossing plaquette types with equal probability, independently at each unit square of the lattice $\\mathbb Z\\times\\mathbb Z_{\\ge 0}$. Each type connects the four side midpoints in two pairs of adjacent sides. Identify midpoints on shared sides to obtain the interfaces of the completely packed $O(1)$ loop model.",
+      "id": "plaquette-model",
+      "lean_fragment": "  let Edge := ℕ × ℕ × Bool\n  let horizontal (x y : ℕ) : Edge := (x, y, false)\n  let vertical (x y : ℕ) : Edge := (x, y, true)\n  let joins (a b u v : Edge) : Prop :=\n    (u = a ∧ v = b) ∨ (u = b ∧ v = a)\n  let probability (k : ℕ) (π : Fin (2 * k) → Fin (2 * k)) (n : ℕ) : ℝ :=\n    let width := 2 * k + 2 * n\n    let Config := (Fin width × Fin n) → Bool\n    let adjacent (ω : Config) (u v : Edge) : Prop :=\n      ∃ cell : Fin width × Fin n,\n        let x := cell.1.val\n        let y := cell.2.val\n        let south := horizontal x y\n        let north := horizontal x (y + 1)\n        let west := vertical x y\n        let east := vertical (x + 1) y\n        if ω cell = true then\n          joins south east u v ∨ joins north west u v\n        else\n          joins south west u v ∨ joins north east u v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Almost surely the boundary interface paths are finite and pair the bottom edge midpoints. Label those midpoints in increasing order so that label $j$ has coordinates $(j-\\tfrac12,0)$.",
+      "id": "boundary-coordinates-and-paths",
+      "lean_fragment": "    let realizes (ω : Config) : Prop :=\n      ∀ i : Fin (2 * k),\n        Relation.ReflTransGen (adjacent ω)\n          (horizontal (n + i.val) 0) (horizontal (n + (π i).val) 0)\n    (Nat.card {ω : Config // realizes ω} : ℝ) / (2 : ℝ) ^ (width * n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A link pattern of order $k$ is a fixed-point-free involution $\\pi$ of $\\{1,\\ldots,2k\\}$ satisfying the noncrossing condition. There are no $a<b<c<d$ with $\\pi(a)=c$ and $\\pi(b)=d$.",
+      "id": "noncrossing-pattern",
+      "lean_fragment": "  ∀ (k : ℕ) (π : Fin (2 * k) → Fin (2 * k)),\n    Function.Involutive π →\n    (∀ i, π i ≠ i) →\n    (∀ a b c d, a < b → b < c → c < d → π a = c → π b = d → False) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The boundary matching has this submatching when every point labelled $i$ from $1$ through $2k$ is connected by an interface to the point labelled $\\pi(i)$.",
+      "id": "submatching-event",
+      "lean_fragment": "    let realizes (ω : Config) : Prop :=\n      ∀ i : Fin (2 * k),\n        Relation.ReflTransGen (adjacent ω)\n          (horizontal (n + i.val) 0) (horizontal (n + (π i).val) 0)\n    (Nat.card {ω : Config // realizes ω} : ℝ) / (2 : ℝ) ^ (width * n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, for each $\\Pi'$ there exist an integer $a$ and a nonnegative integer $m$ such that this probability is $a/2^m$.",
+      "id": "dyadic-limit",
+      "lean_fragment": "  ∀ (k : ℕ) (π : Fin (2 * k) → Fin (2 * k)),\n    Function.Involutive π →\n    (∀ i, π i ≠ i) →\n    (∀ a b c d, a < b → b < c → c < d → π a = c → π b = d → False) →\n    ∃ (a : ℤ) (m : ℕ),\n      Filter.Tendsto (probability k π) Filter.atTop (nhds ((a : ℝ) / (2 : ℝ) ^ m))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6c2369a8e1235d1eae76c29f248cedc8da1f5557",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target expresses the submatching probability as the limit of uniform finite-box connectivity counts. It asks for an integer numerator and a nonnegative exponent for each finite noncrossing pattern.",
+      "credit": "Dan Romik posed the half-plane conjecture. Melda Akyazi-Zavadski, Nathanaël Berestycki and Sunil Chhita state its rationality assertion as Conjecture Two dot Five of their pinned preprint. In Remark One dot Five they report Romik’s solution with artificial intelligence assistance and cite a manuscript in preparation.",
+      "motivation": "Independent choices of equally likely local connections produce a random matching along the bottom boundary. The conjecture asks whether every prescribed finite pattern occurs with probability equal to an integer divided by a power of two, even after passing to the entire half-plane.",
+      "statement": "For every finite link pattern $\\Pi'$, the probability that $\\Pi'$ is a submatching of the boundary matching in the upper half-plane loop model is dyadic. With $\\mathcal H$ denoting the upper half-plane and $\\Pi_\\omega$ the matching induced by the loop configuration, the assertion is\n$$\n\\mathbb P_{\\mathcal H}\\bigl(\\Pi'\\text{ is a submatching of }\\Pi_\\omega\\bigr)\\in\\mathbb Z[1/2].\n$$\nEquivalently, for each $\\Pi'$ there exist an integer $a$ and a nonnegative integer $m$ such that this probability is $a/2^m$.",
+      "title": "Romik’s dyadic rationality conjecture for half-plane link patterns"
+    },
+    "zh": {
+      "contribution": "冻结目标把子匹配概率表示为有限盒子中满足指定连接的构型比例的极限。对每个有限无交叉图案，目标要求存在相应的整数分子和非负整数指数。",
+      "credit": "Dan Romik 提出半平面猜想。Melda Akyazi-Zavadski、Nathanaël Berestycki 和 Sunil Chhita 在固定预印本的猜想二点五中陈述其有理性断言，并在注记一点五报告 Romik 借助人工智能取得解答，所引后续稿仍列为准备中。",
+      "motivation": "每个小方格独立等概率地选取一种局部连接方式，在模型的底边诱导随机配对。猜想询问，在整个上半平面中，每种指定的有限图案成为子匹配的概率是否都能写成整数除以二的非负整数次幂。",
+      "statement": "对每个有限连线图案 $\\Pi'$，它在上半平面环模型中成为边界匹配的子匹配的概率都是二进有理数。记上半平面为 $\\mathcal H$，环构型诱导的边界匹配为 $\\Pi_\\omega$，则所求断言为\n$$\n\\mathbb P_{\\mathcal H}\\bigl(\\Pi'\\text{ 是 }\\Pi_\\omega\\text{ 的子匹配}\\bigr)\\in\\mathbb Z[1/2].\n$$\n等价地，对每个 $\\Pi'$，存在整数 $a$ 和非负整数 $m$，使该概率等于 $a/2^m$。",
+      "title": "Romik 的半平面连线图案二进有理性猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-045501-7E38-RomikHalfPlaneLinkPatternDyadicRationality",
+  "review_scope": {
+    "boundary_cases": "The empty pattern has ratio one in every box. At depth zero the pattern of positive order cannot be joined in an empty cell set, which has no effect on the limit through increasing depths.",
+    "correspondence": {
+      "conclusion": "For each such pattern there is an integer numerator and a nonnegative exponent of two whose quotient is the real probability of the specified submatching.",
+      "correspondence": "Translate the finite boxes horizontally so their cell indices are natural numbers. Finite paths in them define increasing measurable events on one half-plane product space. Every occurrence of the required connections is witnessed in a finite box, so continuity from below identifies the limiting count ratios with the source event probability.",
+      "definitions": "Sections Two point One and Two point Two give the two fair independent plaquette types, the half-plane boundary matching, the fixed-point-free noncrossing involution, and the submatching event on consecutive labels.",
+      "hypotheses": "The model uses independent fair plaquette choices. Every permitted pattern is an involution with no fixed point or interleaving pair of arches. The paper establishes almost-sure finiteness of the interfaces used to define the boundary law.",
+      "reviewer": "site-review-QT-RhldXP7HT_oVNf64O6Yhk1iyw7SzQAsv2YDdicWo",
+      "scope": "The target covers the complete dyadic rationality assertion as explicitly restated on printed page nine. The comparison relies on that fixed restatement for wording and attribution. The 2014 journal article is cited there and is absent from the provided files.",
+      "source_statement": "The pinned 2026 preprint states the entire dyadic claim in Conjecture Two dot Five and Equation Two dot Two on printed page nine, explicitly ascribing this rationality assertion to Dan Romik’s Conjecture One dot Three."
+    },
+    "dependencies": "Only Mathlib is imported in the frozen target. The statement comparison uses the source product law and almost-sure finiteness of boundary interfaces, together with countable continuity from below.",
+    "domains": "The pattern order and box depth are natural numbers. The pattern acts on twice as many consecutive finite labels as its order. The limiting ratio is real, with integer numerator and natural exponent.",
+    "nonvacuity": "The order-one matching that exchanges its two labels meets each premise. Its event occurs whenever the two indicated consecutive plaquettes make the pairing through their shared side, with probability at least one fourth.",
+    "preparer": "site-publication-6c2369a8e1235d1eae76c29f248cedc8da1f5557",
+    "reviewer": "site-review-QT-RhldXP7HT_oVNf64O6Yhk1iyw7SzQAsv2YDdicWo",
+    "source_sha256": "996917f6fc5e44f015c3c892cd8576c260cda30a70e81d5911ee491b1b4247e1",
+    "target_digest": "3763461ed0acd0101d181c8e822cc1b0f9fb16b85bb703368fb3e69ab31fb1ef"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dan Romik"
+    ],
+    "locator": "Rationality assertion of Conjecture One dot Three in Romik’s journal article, as restated in Conjecture Two dot Five and Equation Two dot Two on printed page nine of Akyazi-Zavadski, Berestycki and Chhita.",
+    "path": "README.md",
+    "prior_credit": "Dan Romik proposed the half-plane conjecture. Akyazi-Zavadski, Berestycki and Chhita restated its rationality assertion. In Remark One dot Five they report that Romik obtained a full solution with AI assistance and cite a manuscript in preparation.",
+    "revision": "6c2369a8e1235d1eae76c29f248cedc8da1f5557",
+    "sha256": "996917f6fc5e44f015c3c892cd8576c260cda30a70e81d5911ee491b1b4247e1"
+  },
+  "source_digest": "996917f6fc5e44f015c3c892cd8576c260cda30a70e81d5911ee491b1b4247e1",
+  "sources": {
+    "README.md": {
+      "sha256": "996917f6fc5e44f015c3c892cd8576c260cda30a70e81d5911ee491b1b4247e1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let Edge := ℕ × ℕ × Bool\n  let horizontal (x y : ℕ) : Edge := (x, y, false)\n  let vertical (x y : ℕ) : Edge := (x, y, true)\n  let joins (a b u v : Edge) : Prop :=\n    (u = a ∧ v = b) ∨ (u = b ∧ v = a)\n  let probability (k : ℕ) (π : Fin (2 * k) → Fin (2 * k)) (n : ℕ) : ℝ :=\n    let width := 2 * k + 2 * n\n    let Config := (Fin width × Fin n) → Bool\n    let adjacent (ω : Config) (u v : Edge) : Prop :=\n      ∃ cell : Fin width × Fin n,\n        let x := cell.1.val\n        let y := cell.2.val\n        let south := horizontal x y\n        let north := horizontal x (y + 1)\n        let west := vertical x y\n        let east := vertical (x + 1) y\n        if ω cell = true then\n          joins south east u v ∨ joins north west u v\n        else\n          joins south west u v ∨ joins north east u v\n    let realizes (ω : Config) : Prop :=\n      ∀ i : Fin (2 * k),\n        Relation.ReflTransGen (adjacent ω)\n          (horizontal (n + i.val) 0) (horizontal (n + (π i).val) 0)\n    (Nat.card {ω : Config // realizes ω} : ℝ) / (2 : ℝ) ^ (width * n)\n  ∀ (k : ℕ) (π : Fin (2 * k) → Fin (2 * k)),\n    Function.Involutive π →\n    (∀ i, π i ≠ i) →\n    (∀ a b c d, a < b → b < c → c < d → π a = c → π b = d → False) →\n    ∃ (a : ℤ) (m : ℕ),\n      Filter.Tendsto (probability k π) Filter.atTop (nhds ((a : ℝ) / (2 : ℝ) ^ m))\n",
+    "state": "preparing",
+    "target_digest": "3763461ed0acd0101d181c8e822cc1b0f9fb16b85bb703368fb3e69ab31fb1ef"
+  },
+  "target_id": "proposition"
+}
