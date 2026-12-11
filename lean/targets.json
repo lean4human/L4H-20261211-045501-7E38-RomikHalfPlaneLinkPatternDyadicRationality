@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-045501-7E38-RomikHalfPlaneLinkPatternDyadicRationality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every finite link pattern $\\Pi'$, the probability that $\\Pi'$ is a submatching of the boundary matching in the upper half-plane loop model is dyadic. With $\\mathcal H$ denoting the upper half-plane and $\\Pi_\\omega$ the matching induced by the loop configuration, the assertion is\n$$\n\\mathbb P_{\\mathcal H}\\bigl(\\Pi'\\text{ is a submatching of }\\Pi_\\omega\\bigr)\\in\\mathbb Z[1/2].\n$$\nEquivalently, for each $\\Pi'$ there exist an integer $a$ and a nonnegative integer $m$ such that this probability is $a/2^m$.",
+          "title": "Romik’s dyadic rationality conjecture for half-plane link patterns",
+          "value": "The half-plane submatching probability of every finite noncrossing link pattern is an integer divided by a nonnegative integer power of two."
+        },
+        "zh": {
+          "statement": "对每个有限连线图案 $\\Pi'$，它在上半平面环模型中成为边界匹配的子匹配的概率都是二进有理数。记上半平面为 $\\mathcal H$，环构型诱导的边界匹配为 $\\Pi_\\omega$，则所求断言为\n$$\n\\mathbb P_{\\mathcal H}\\bigl(\\Pi'\\text{ 是 }\\Pi_\\omega\\text{ 的子匹配}\\bigr)\\in\\mathbb Z[1/2].\n$$\n等价地，对每个 $\\Pi'$，存在整数 $a$ 和非负整数 $m$，使该概率等于 $a/2^m$。",
+          "title": "Romik 的半平面连线图案二进有理性猜想",
+          "value": "每个有限无交叉连线图案在上半平面模型中成为子匹配的概率，都等于某个整数除以二的某个非负整数次幂。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Dan Romik"
+        ],
+        "locator": "Rationality assertion of Conjecture One dot Three in Romik’s journal article, as restated in Conjecture Two dot Five and Equation Two dot Two on printed page nine of Akyazi-Zavadski, Berestycki and Chhita.",
+        "path": "README.md",
+        "prior_credit": "Dan Romik proposed the half-plane conjecture. Akyazi-Zavadski, Berestycki and Chhita restated its rationality assertion. In Remark One dot Five they report that Romik obtained a full solution with AI assistance and cite a manuscript in preparation.",
+        "revision": "6c2369a8e1235d1eae76c29f248cedc8da1f5557",
+        "sha256": "996917f6fc5e44f015c3c892cd8576c260cda30a70e81d5911ee491b1b4247e1"
+      },
+      "state": "preparing",
+      "target_digest": "3763461ed0acd0101d181c8e822cc1b0f9fb16b85bb703368fb3e69ab31fb1ef"
+    }
+  }
 }
